@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KanexPay Namibia — Instant Prepaid & Bill Payments</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0A2540',
+                            blue: '#1D4ED8',
+                            darkBlue: '#1E40AF',
+                            light: '#F8FAFC',
+                        },
+                        whatsapp: {
+                            DEFAULT: '#10B981',
+                            dark: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth transitions and custom scrollbar */
+        html {
+            scroll-behavior: smooth;
+        }
+        .service-card.active {
+            border-color: #1D4ED8;
+            background-color: #EFF6FF;
+            box-shadow: 0 4px 14px -2px rgba(29, 78, 216, 0.15);
+        }
+        .amount-btn.active {
+            background-color: #0A2540;
+            color: #FFFFFF;
+            border-color: #0A2540;
+        }
+        .pay-tab.active {
+            border-color: #1D4ED8;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top Operating Hours Announcement Bar -->
+    <div class="bg-brand-navy text-white text-xs sm:text-sm py-2 px-4 text-center">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Open Daily: 07:00 – 21:00
+            </span>
+            <span class="hidden sm:inline text-slate-400">|</span>
+            <span class="text-slate-200">Tokens &amp; Receipts Delivered in <strong>5–10 mins</strong> via WhatsApp</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-brand-navy flex items-center justify-center text-white shadow-sm group-hover:bg-brand-blue transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="text-lg font-extrabold tracking-tight text-brand-navy">Kanex<span class="text-brand-blue">Pay</span></span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Namibia</span>
+                </div>
+            </a>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3 py-1.5 rounded-full">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    5–10 Min Delivery
+                </div>
+                <a href="https://wa.me/264815565876?text=Hi%20KanexPay%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    <span class="hidden sm:inline">WhatsApp Support</span>
+                    <span class="sm:hidden">Help</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-brand-navy text-white py-10 sm:py-12 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-xs font-medium text-blue-100 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Fulfilled securely via MobiPay POS Terminal
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                    Instant Prepaid &amp; Bill Payments in Namibia
+                </h1>
+                <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Buy prepaid electricity, airtime, data bundles, DStv/GOtv subscriptions, and pay municipal bills online in minutes. Pay locally via Instant EFT, Pay2Cell, or eWallet.
+                </p>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">Fast 5–10 Min Delivery</div>
+                        <div class="text-[11px] text-slate-300">Sent to WhatsApp or Email</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">Secure Local Payments</div>
+                        <div class="text-[11px] text-slate-300">EFT, Pay2Cell &amp; BlueWallet</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-white">Transparent Fees</div>
+                        <div class="text-[11px] text-slate-300">Flat N$ 3.00 convenience fee</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Application Area -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 w-full flex-grow">
+
+        <!-- Step 1: Service Catalog -->
+        <section class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-brand-navy flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-brand-blue text-white text-xs font-bold flex items-center justify-center">1</span>
+                    Choose a Service
+                </h2>
+                <span class="text-xs text-slate-500 font-medium">All prices in N$ (NAD)</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="service-catalog">
+                <!-- Service cards rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Step 2 & 3: Order Form + Live Summary Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Dynamic Order Form & Payment Instructions -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Form Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <h2 class="text-lg font-bold text-brand-navy flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-brand-blue text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <span id="form-title">Prepaid Electricity Details</span>
+                        </h2>
+                        <span id="service-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-brand-blue">Instant Token</span>
+                    </div>
+
+                    <form id="vas-order-form" class="space-y-4" novalidate>
+                        <!-- Provider / Network Dropdown -->
+                        <div>
+                            <label for="provider-select" id="provider-label" class="block text-sm font-semibold text-slate-700 mb-1.5">Utility Provider</label>
+                            <select id="provider-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition">
+                                <!-- Options populated by JS -->
+                            </select>
+                        </div>
+
+                        <!-- Identifier Field (Meter / Phone / Smartcard / Account) -->
+                        <div>
+                            <label for="account-input" id="account-label" class="block text-sm font-semibold text-slate-700 mb-1.5">Meter Number</label>
+                            <div class="relative">
+                                <span id="account-prefix" class="hidden absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500">+264</span>
+                                <input type="text" id="account-input" placeholder="e.g. 0421 2345 678" required
+                                       class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition">
+                            </div>
+                            <p id="account-hint" class="mt-1 text-xs text-slate-500">Double-check your 11-digit meter number before ordering.</p>
+                        </div>
+
+                        <!-- Data Bundle Selector (Shown only for Data service) -->
+                        <div id="bundle-container" class="hidden">
+                            <label for="bundle-select" class="block text-sm font-semibold text-slate-700 mb-1.5">Select Data Bundle</label>
+                            <select id="bundle-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+
+                        <!-- Amount Selector (Quick buttons + Custom Input) -->
+                        <div id="amount-container">
+                            <label for="amount-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Amount (N$)</label>
+                            <div class="grid grid-cols-4 gap-2 mb-3">
+                                <button type="button" data-amount="50" class="amount-btn rounded-xl border border-slate-300 py-2.5 text-sm font-semibold text-slate-700 hover:border-brand-navy transition">N$ 50</button>
+                                <button type="button" data-amount="100" class="amount-btn active rounded-xl border border-slate-300 py-2.5 text-sm font-semibold text-slate-700 hover:border-brand-navy transition">N$ 100</button>
+                                <button type="button" data-amount="200" class="amount-btn rounded-xl border border-slate-300 py-2.5 text-sm font-semibold text-slate-700 hover:border-brand-navy transition">N$ 200</button>
+                                <button type="button" data-amount="500" class="amount-btn rounded-xl border border-slate-300 py-2.5 text-sm font-semibold text-slate-700 hover:border-brand-navy transition">N$ 500</button>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-500">N$</span>
+                                <input type="number" id="amount-input" min="10" step="1" value="100" placeholder="Custom amount" required
+                                       class="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition">
+                            </div>
+                            <p class="mt-1 text-xs text-slate-500">Minimum order amount is N$ 10.00.</p>
+                        </div>
+
+                        <!-- Delivery Contact -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <label for="contact-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Your WhatsApp Number or Email (for Token / Receipt)</label>
+                            <input type="text" id="contact-input" placeholder="e.g. 081 123 4567 or you@email.com" required
+                                   class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition">
+                        </div>
+
+                        <!-- Error Message Box (Inline, no alerts) -->
+                        <div id="form-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium"></div>
+                    </form>
+                </div>
+
+                <!-- Step 3: Payment Instructions Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                        <h2 class="text-lg font-bold text-brand-navy flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-brand-blue text-white text-xs font-bold flex items-center justify-center">3</span>
+                            Payment Instructions
+                        </h2>
+                        <button type="button" id="copy-ref-btn" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:text-brand-darkBlue bg-blue-50 px-2.5 py-1.5 rounded-lg transition">
+                            <span id="order-ref-badge">KP-2026-0000</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Payment Method Tabs -->
+                    <div class="grid grid-cols-3 gap-2 mb-4">
+                        <button type="button" data-method="Instant EFT" class="pay-tab active rounded-xl border border-slate-300 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 text-center transition">Instant EFT</button>
+                        <button type="button" data-method="Pay2Cell" class="pay-tab rounded-xl border border-slate-300 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 text-center transition">Pay2Cell</button>
+                        <button type="button" data-method="BlueWallet / eWallet" class="pay-tab rounded-xl border border-slate-300 py-2.5 px-2 text-xs sm:text-sm font-semibold text-slate-700 text-center transition">eWallet / Blue</button>
+                    </div>
+
+                    <!-- Dynamic Payment Details Box -->
+                    <div id="payment-details-box" class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm space-y-2">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <!-- Proof of Payment Attachment / Toggle -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 space-y-3">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="pop-whatsapp-toggle" checked class="mt-0.5 w-4 h-4 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+                            <span class="text-sm text-slate-700">
+                                <strong>Send Proof of Payment (POP) via WhatsApp</strong>
+                                <span class="block text-xs text-slate-500">Recommended — fastest verification during operating hours.</span>
+                            </span>
+                        </label>
+
+                        <div id="pop-file-wrapper" class="hidden">
+                            <label for="pop-file" class="block text-xs font-semibold text-slate-600 mb-1.5">Attach POP Screenshot or PDF (Optional)</label>
+                            <input type="file" id="pop-file" accept="image/*,.pdf"
+                                   class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-brand-blue hover:file:bg-blue-100 cursor-pointer">
+                            <p id="pop-file-name" class="mt-1 text-xs text-emerald-700 font-medium hidden"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Sticky Live Order Summary -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <h3 class="text-base font-bold text-brand-navy border-b border-slate-100 pb-3 mb-4">Order Summary</h3>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-500">Service</span>
+                            <span id="summary-service" class="font-semibold text-slate-900 text-right">Prepaid Electricity</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-500">Provider</span>
+                            <span id="summary-provider" class="font-semibold text-slate-900 text-right">NamPower / City of Windhoek</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span id="summary-account-label" class="text-slate-500">Meter No.</span>
+                            <span id="summary-account" class="font-mono font-semibold text-slate-900 text-right">—</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-500">Payment Method</span>
+                            <span id="summary-method" class="font-semibold text-slate-900 text-right">Instant EFT</span>
+                        </div>
+                        <div class="flex justify-between gap-2">
+                            <span class="text-slate-500">Reference</span>
+                            <span id="summary-ref" class="font-mono font-bold text-brand-blue text-right">KP-2026-0000</span>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-3 mt-3 space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-slate-600">Face Value</span>
+                                <span id="summary-face" class="font-semibold text-slate-900">N$ 100.00</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600">Convenience Fee <span class="text-[11px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-medium">Flat</span></span>
+                                <span id="summary-fee" class="font-semibold text-slate-900">N$ 3.00</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t-2 border-slate-100 pt-3 flex justify-between items-baseline">
+                            <span class="text-base font-bold text-brand-navy">Total Payable</span>
+                            <span id="summary-total" class="text-2xl font-extrabold text-brand-navy">N$ 103.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Primary CTA -->
+                    <button type="button" id="submit-order-btn"
+                            class="mt-6 w-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        Submit Order &amp; Send via WhatsApp
+                    </button>
+
+                    <p class="mt-3 text-center text-xs text-slate-500">
+                        Use reference <strong id="summary-ref-note" class="text-slate-700">KP-2026-0000</strong> when making payment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer with How It Works -->
+    <footer class="bg-brand-navy text-slate-300 mt-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+            <!-- 3-Step How It Works -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8 border-b border-white/10">
+                <div class="flex gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-blue text-white font-bold text-sm flex items-center justify-center shrink-0">1</div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Place Your Order</h4>
+                        <p class="text-xs text-slate-400 mt-1">Select your service, enter your meter/phone/account number, and note your reference.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-blue text-white font-bold text-sm flex items-center justify-center shrink-0">2</div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Pay Locally</h4>
+                        <p class="text-xs text-slate-400 mt-1">Send the total amount via Instant EFT, Pay2Cell, or BlueWallet/eWallet using your reference.</p>
+                    </div>
+                </div>
+                <div class="flex gap-3.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</div>
+                    <div>
+                        <h4 class="text-white font-bold text-sm">Receive in 5–10 Mins</h4>
+                        <p class="text-xs text-slate-400 mt-1">We process your order on our MobiPay POS terminal and send the token/receipt to WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Legal / Hours -->
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <div>
+                    <strong class="text-white">KanexPay Namibia</strong> &bull; Open Daily: 07:00 – 21:00 CAT &bull; WhatsApp: <a href="https://wa.me/264815565876" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-medium">+264 81 556 5876</a>
+                </div>
+                <p class="text-center sm:text-right max-w-md">
+                    Orders are processed securely during operating hours via MobiPay POS. Payments made after 21:00 will be fulfilled first thing at 07:00.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div class="bg-brand-navy px-6 py-5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base">Order Ready to Send</h3>
+                        <p class="text-xs text-slate-300">Complete on WhatsApp for fast delivery</p>
+                    </div>
+                </div>
+                <button type="button" id="close-modal-btn" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Receipt Preview -->
+            <div class="p-6">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm space-y-2 font-mono text-slate-800" id="modal-receipt-preview">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-5 space-y-2.5">
+                    <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        Open WhatsApp &amp; Send Order
+                    </a>
+                    <button type="button" id="modal-new-order-btn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                        Place Another Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Help Button -->
+    <a href="https://wa.me/264815565876?text=Hi%20KanexPay%2C%20I%20need%20help%20or%20a%20token%20re-send."
+       target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+       class="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white font-semibold px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="hidden sm:inline text-sm">Need Help?</span>
+    </a>
+
+    <!-- Toast Notification for Clipboard Copy -->
+    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-brand-navy text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg">
+        Reference copied to clipboard!
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Configuration
+        const WHATSAPP_NUMBER = '264815565876';
+        const PAY2CELL_NUMBER = '081 556 5876';
+        const PAY2CELL_RAW = '0815565876';
+        const CONVENIENCE_FEE = 3.00;
+
+        // Service Catalog Definitions
+        const SERVICES = [
+            {
+                id: 'electricity',
+                name: 'Electricity',
+                fullTitle: 'Prepaid Electricity Details',
+                badge: 'Instant Token',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`,
+                providerLabel: 'Electricity Provider',
+                providers: [
+                    'City of Windhoek / NamPower',
+                    'CENORED',
+                    'Erongo RED',
+                    'NORED',
+                    'Municipal Prepaid'
+                ],
+                accountLabel: 'Meter Number',
+                accountSummaryLabel: 'Meter No.',
+                accountPlaceholder: 'e.g. 0421 2345 678',
+                accountHint: 'Double-check your 11-digit prepaid meter number.',
+                hasPrefix: false,
+                isData: false
+            },
+            {
+                id: 'airtime',
+                name: 'Airtime',
+                fullTitle: 'Prepaid Airtime Details',
+                badge: 'Direct Recharge',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>`,
+                providerLabel: 'Mobile Network',
+                providers: ['MTC Namibia', 'TN Mobile'],
+                accountLabel: 'Mobile Number',
+                accountSummaryLabel: 'Phone No.',
+                accountPlaceholder: '81 123 4567',
+                accountHint: 'Enter the Namibian number without the leading 0.',
+                hasPrefix: true,
+                isData: false
+            },
+            {
+                id: 'data',
+                name: 'Data Bundles',
+                fullTitle: 'Data Bundle Details',
+                badge: 'MTC Aweh & TN',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path></svg>`,
+                providerLabel: 'Mobile Network',
+                providers: ['MTC Aweh', 'TN Mobile Data'],
+                accountLabel: 'Mobile Number',
+                accountSummaryLabel: 'Phone No.',
+                accountPlaceholder: '81 123 4567',
+                accountHint: 'Enter the number that will receive the bundle.',
+                hasPrefix: true,
+                isData: true,
+                bundles: {
+                    'MTC Aweh': [
+                        { label: 'Aweh Go (Weekly) — N$ 35', price: 35 },
+                        { label: 'Aweh Super (Weekly) — N$ 45', price: 45 },
+                        { label: 'Aweh Gig (Weekly) — N$ 60', price: 60 },
+                        { label: 'Aweh Prime (Monthly) — N$ 140', price: 140 },
+                        { label: 'Aweh Unlimited (Monthly) — N$ 250', price: 250 }
+                    ],
+                    'TN Mobile Data': [
+                        { label: 'TN 1GB (7 Days) — N$ 30', price: 30 },
+                        { label: 'TN 3GB (30 Days) — N$ 75', price: 75 },
+                        { label: 'TN 5GB (30 Days) — N$ 120', price: 120 },
+                        { label: 'TN 10GB (30 Days) — N$ 200', price: 200 }
+                    ]
+                }
+            },
+            {
+                id: 'tv',
+                name: 'TV (DStv / GOtv)',
+                fullTitle: 'TV Subscription Details',
+                badge: 'Reconnects Fast',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>`,
+                providerLabel: 'TV Provider',
+                providers: ['DStv Namibia', 'GOtv Namibia'],
+                accountLabel: 'Smartcard / IUC Number',
+                accountSummaryLabel: 'Smartcard / IUC',
+                accountPlaceholder: 'e.g. 7012 3456 78',
+                accountHint: 'Find this on the back of your smartcard or decoder.',
+                hasPrefix: false,
+                isData: false
+            },
+            {
+                id: 'bills',
+                name: 'Municipal Bills',
+                fullTitle: 'Municipal & Utility Bills',
+                badge: 'Bill Payment',
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>`,
+                providerLabel: 'Municipality / Biller',
+                providers: [
+                    'City of Windhoek (Water & Rates)',
+                    'Municipality of Walvis Bay',
+                    'Municipality of Swakopmund',
+                    'Oshakati Town Council',
+                    'Other Local Municipality'
+                ],
+                accountLabel: 'Account Number',
+                accountSummaryLabel: 'Account No.',
+                accountPlaceholder: 'e.g. 123456789',
+                accountHint: 'Enter your municipal account number exactly as shown on your bill.',
+                hasPrefix: false,
+                isData: false
+            }
+        ];
+
+        // Payment Method Instructions
+        const PAYMENT_INSTRUCTIONS = {
+            'Instant EFT': (ref) => `
+                <div class="flex justify-between"><span class="text-slate-500">Bank:</span> <span class="font-semibold text-slate-900">FNB Namibia (Update with your bank)</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Account Name:</span> <span class="font-semibold text-slate-900">KanexPay Namibia</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Account No.:</span> <span class="font-mono font-semibold text-slate-900">6220 0000 000</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Branch Code:</span> <span class="font-mono font-semibold text-slate-900">280172</span></div>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200"><span class="text-slate-500">Use Reference:</span> <span class="font-mono font-bold text-brand-blue">${ref}</span></div>
+            `,
+            'Pay2Cell': (ref) => `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Pay2Cell Number:</span>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono font-bold text-slate-900">${PAY2CELL_NUMBER}</span>
+                        <button type="button" onclick="copyToClipboard('${PAY2CELL_RAW}', 'Pay2Cell number copied!')"
+                                class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-blue hover:text-brand-darkBlue bg-blue-50 hover:bg-blue-100 px-2 py-1 rounded-md transition">
+                            Copy
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-between"><span class="text-slate-500">Recipient Name:</span> <span class="font-semibold text-slate-900">KanexPay Namibia</span></div>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200"><span class="text-slate-500">Use Reference:</span> <span class="font-mono font-bold text-brand-blue">${ref}</span></div>
+                <p class="text-xs text-slate-500 pt-1">Send the exact total payable to <strong>${PAY2CELL_NUMBER}</strong> and include your order reference or send the SMS confirmation screenshot on WhatsApp.</p>
+            `,
+            'BlueWallet / eWallet': (ref) => `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Send To Mobile:</span>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono font-bold text-slate-900">+264 81 556 5876</span>
+                        <button type="button" onclick="copyToClipboard('${PAY2CELL_RAW}', 'Mobile number copied!')"
+                                class="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-blue hover:text-brand-darkBlue bg-blue-50 hover:bg-blue-100 px-2 py-1 rounded-md transition">
+                            Copy
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex justify-between"><span class="text-slate-500">Wallet Type:</span> <span class="font-semibold text-slate-900">FNB eWallet / Standard Bank BlueWallet</span></div>
+                <div class="flex justify-between pt-1.5 border-t border-slate-200"><span class="text-slate-500">Reference:</span> <span class="font-mono font-bold text-brand-blue">${ref}</span></div>
+                <p class="text-xs text-slate-500 pt-1">After sending, please forward the eWallet/BlueWallet confirmation message on WhatsApp for instant processing.</p>
+            `
+        };
+
+        // App State
+        let currentService = SERVICES[0];
+        let currentPaymentMethod = 'Instant EFT';
+        let orderRef = generateOrderRef();
+
+        // Generate Reference Number: KP-2026-XXXX
+        function generateOrderRef() {
+            const num = Math.floor(1000 + Math.random() * 9000);
+            return `KP-2026-${num}`;
+        }
+
+        // Format currency in N$
+        function formatNAD(val) {
+            const num = Number(val) || 0;
+            return `N$ ${num.toFixed(2)}`;
+        }
+
+        // DOM Elements
+        const catalogEl = document.getElementById('service-catalog');
+        const formTitleEl = document.getElementById('form-title');
+        const serviceBadgeEl = document.getElementById('service-badge');
+        const providerLabelEl = document.getElementById('provider-label');
+        const providerSelectEl = document.getElementById('provider-select');
+        const accountLabelEl = document.getElementById('account-label');
+        const accountPrefixEl = document.getElementById('account-prefix');
+        const accountInputEl = document.getElementById('account-input');
+        const accountHintEl = document.getElementById('account-hint');
+        const bundleContainerEl = document.getElementById('bundle-container');
+        const bundleSelectEl = document.getElementById('bundle-select');
+        const amountContainerEl = document.getElementById('amount-container');
+        const amountInputEl = document.getElementById('amount-input');
+        const contactInputEl = document.getElementById('contact-input');
+        const formErrorEl = document.getElementById('form-error');
+        const paymentDetailsBox = document.getElementById('payment-details-box');
+        const popWhatsappToggle = document.getElementById('pop-whatsapp-toggle');
+        const popFileWrapper = document.getElementById('pop-file-wrapper');
+        const popFileInput = document.getElementById('pop-file');
+        const popFileName = document.getElementById('pop-file-name');
+
+        // Summary Elements
+        const summaryServiceEl = document.getElementById('summary-service');
+        const summaryProviderEl = document.getElementById('summary-provider');
+        const summaryAccountLabelEl = document.getElementById('summary-account-label');
+        const summaryAccountEl = document.getElementById('summary-account');
+        const summaryMethodEl = document.getElementById('summary-method');
+        const summaryRefEl = document.getElementById('summary-ref');
+        const summaryRefNoteEl = document.getElementById('summary-ref-note');
+        const orderRefBadgeEl = document.getElementById('order-ref-badge');
+        const summaryFaceEl = document.getElementById('summary-face');
+        const summaryFeeEl = document.getElementById('summary-fee');
+        const summaryTotalEl = document.getElementById('summary-total');
+
+        // Modal Elements
+        const modalEl = document.getElementById('confirmation-modal');
+        const modalReceiptEl = document.getElementById('modal-receipt-preview');
+        const modalWhatsappLink = document.getElementById('modal-whatsapp-link');
+
+        // Reusable Copy to Clipboard Helper (iframe-safe)
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.textContent = message || 'Copied to clipboard!';
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2000);
+        }
+
+        // Render Service Catalog Cards
+        function renderCatalog() {
+            catalogEl.innerHTML = SERVICES.map(service => `
+                <button type="button" data-service="${service.id}"
+                        class="service-card ${service.id === currentService.id ? 'active' : ''} flex flex-col items-center justify-center gap-2 p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-brand-blue hover:bg-blue-50/40 transition text-center cursor-pointer shadow-sm">
+                    <div class="w-11 h-11 rounded-xl ${service.id === currentService.id ? 'bg-brand-blue text-white' : 'bg-slate-100 text-brand-navy'} flex items-center justify-center transition">
+                        ${service.icon}
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold leading-tight">${service.name}</span>
+                </button>
+            `).join('');
+
+            // Attach click listeners to each service card
+            catalogEl.querySelectorAll('.service-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const selected = SERVICES.find(s => s.id === card.dataset.service);
+                    if (selected) {
+                        currentService = selected;
+                        renderCatalog();
+                        updateFormForService();
+                    }
+                });
+            });
+        }
+
+        // Populate Data Bundles
+        function populateBundles() {
+            if (!currentService.isData) return;
+            const selectedNetwork = providerSelectEl.value;
+            const list = currentService.bundles[selectedNetwork] || [];
+            bundleSelectEl.innerHTML = list.map(b => `<option value="${b.price}">${b.label}</option>`).join('');
+            if (list.length > 0) {
+                amountInputEl.value = list[0].price;
+            }
+        }
+
+        // Update Dynamic Form Fields
+        function updateFormForService() {
+            formTitleEl.textContent = currentService.fullTitle;
+            serviceBadgeEl.textContent = currentService.badge;
+            providerLabelEl.textContent = currentService.providerLabel;
+
+            // Populate providers
+            providerSelectEl.innerHTML = currentService.providers.map(p => `<option value="${p}">${p}</option>`).join('');
+
+            // Identifier fields
+            accountLabelEl.textContent = currentService.accountLabel;
+            summaryAccountLabelEl.textContent = currentService.accountSummaryLabel;
+            accountInputEl.placeholder = currentService.accountPlaceholder;
+            accountHintEl.textContent = currentService.accountHint;
+
+            if (currentService.hasPrefix) {
+                accountPrefixEl.classList.remove('hidden');
+                accountInputEl.classList.add('pl-14');
+            } else {
+                accountPrefixEl.classList.add('hidden');
+                accountInputEl.classList.remove('pl-14');
+            }
+
+            // Data bundle toggle
+            if (currentService.isData) {
+                bundleContainerEl.classList.remove('hidden');
+                amountContainerEl.classList.add('hidden');
+                populateBundles();
+            } else {
+                bundleContainerEl.classList.add('hidden');
+                amountContainerEl.classList.remove('hidden');
+            }
+
+            formErrorEl.classList.add('hidden');
+            updateSummary();
+        }
+
+        // Update Payment Instructions
+        function updatePaymentInstructions() {
+            paymentDetailsBox.innerHTML = PAYMENT_INSTRUCTIONS[currentPaymentMethod](orderRef);
+            summaryMethodEl.textContent = currentPaymentMethod;
+        }
+
+        // Update Live Order Summary
+        function updateSummary() {
+            const amount = parseFloat(amountInputEl.value) || 0;
+            const total = amount + (amount > 0 ? CONVENIENCE_FEE : 0);
+
+            summaryServiceEl.textContent = currentService.name;
+            summaryProviderEl.textContent = providerSelectEl.value || '—';
+
+            const rawAccount = accountInputEl.value.trim();
+            summaryAccountEl.textContent = rawAccount
+                ? (currentService.hasPrefix ? `+264 ${rawAccount}` : rawAccount)
+                : '—';
+
+            summaryRefEl.textContent = orderRef;
+            summaryRefNoteEl.textContent = orderRef;
+            orderRefBadgeEl.textContent = orderRef;
+
+            summaryFaceEl.textContent = formatNAD(amount);
+            summaryFeeEl.textContent = formatNAD(amount > 0 ? CONVENIENCE_FEE : 0);
+            summaryTotalEl.textContent = formatNAD(total);
+        }
+
+        // Quick Amount Buttons
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                amountInputEl.value = btn.dataset.amount;
+                updateSummary();
+            });
+        });
+
+        amountInputEl.addEventListener('input', () => {
+            document.querySelectorAll('.amount-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.amount === amountInputEl.value);
+            });
+            updateSummary();
+        });
+
+        providerSelectEl.addEventListener('change', () => {
+            if (currentService.isData) {
+                populateBundles();
+            }
+            updateSummary();
+        });
+
+        bundleSelectEl.addEventListener('change', () => {
+            amountInputEl.value = bundleSelectEl.value;
+            updateSummary();
+        });
+
+        accountInputEl.addEventListener('input', updateSummary);
+
+        // Payment Method Tabs
+        document.querySelectorAll('.pay-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentPaymentMethod = tab.dataset.method;
+                updatePaymentInstructions();
+                updateSummary();
+            });
+        });
+
+        // Proof of Payment Toggle
+        popWhatsappToggle.addEventListener('change', () => {
+            if (popWhatsappToggle.checked) {
+                popFileWrapper.classList.add('hidden');
+            } else {
+                popFileWrapper.classList.remove('hidden');
+            }
+        });
+
+        popFileInput.addEventListener('change', () => {
+            if (popFileInput.files && popFileInput.files[0]) {
+                popFileName.textContent = `Attached: ${popFileInput.files[0].name}`;
+                popFileName.classList.remove('hidden');
+            } else {
+                popFileName.classList.add('hidden');
+            }
+        });
+
+        // Copy Reference Button (iframe-safe)
+        document.getElementById('copy-ref-btn').addEventListener('click', () => {
+            copyToClipboard(orderRef, 'Reference copied to clipboard!');
+        });
+
+        // Submit Order & Open Confirmation Modal
+        document.getElementById('submit-order-btn').addEventListener('click', () => {
+            const rawAccount = accountInputEl.value.trim();
+            const amount = parseFloat(amountInputEl.value) || 0;
+            const contact = contactInputEl.value.trim();
+
+            if (!rawAccount) {
+                formErrorEl.textContent = `Please enter your ${currentService.accountLabel.toLowerCase()}.`;
+                formErrorEl.classList.remove('hidden');
+                accountInputEl.focus();
+                return;
+            }
+            if (amount < 10) {
+                formErrorEl.textContent = 'Minimum order amount is N$ 10.00.';
+                formErrorEl.classList.remove('hidden');
+                amountInputEl.focus();
+                return;
+            }
+            if (!contact) {
+                formErrorEl.textContent = 'Please enter your WhatsApp number or email for token delivery.';
+                formErrorEl.classList.remove('hidden');
+                contactInputEl.focus();
+                return;
+            }
+
+            formErrorEl.classList.add('hidden');
+
+            const fullAccount = currentService.hasPrefix ? `+264 ${rawAccount}` : rawAccount;
+            const total = amount + CONVENIENCE_FEE;
+            const bundleText = currentService.isData
+                ? bundleSelectEl.options[bundleSelectEl.selectedIndex].text
+                : '';
+
+            // Populate receipt preview inside modal
+            modalReceiptEl.innerHTML = `
+                <div class="flex justify-between"><span>Ref:</span><span class="font-bold text-brand-blue">${orderRef}</span></div>
+                <div class="flex justify-between"><span>Service:</span><span class="font-semibold">${currentService.name}</span></div>
+                <div class="flex justify-between"><span>Provider:</span><span class="font-semibold">${providerSelectEl.value}</span></div>
+                ${bundleText ? `<div class="flex justify-between"><span>Bundle:</span><span class="font-semibold">${bundleText}</span></div>` : ''}
+                <div class="flex justify-between"><span>${currentService.accountSummaryLabel}:</span><span class="font-semibold">${fullAccount}</span></div>
+                <div class="flex justify-between"><span>Deliver To:</span><span class="font-semibold">${contact}</span></div>
+                <div class="flex justify-between"><span>Payment:</span><span class="font-semibold">${currentPaymentMethod}</span></div>
+                ${currentPaymentMethod === 'Pay2Cell' ? `
+                <div class="flex items-center justify-between">
+                    <span>Pay2Cell No.:</span>
+                    <button type="button" onclick="copyToClipboard('${PAY2CELL_RAW}', 'Pay2Cell number copied!')" class="font-bold text-brand-blue hover:underline flex items-center gap-1">
+                        ${PAY2CELL_NUMBER}
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </button>
+                </div>` : ''}
+                <div class="border-t border-slate-200 pt-2 mt-2 flex justify-between text-base font-bold text-brand-navy">
+                    <span>Total Paid:</span><span>${formatNAD(total)}</span>
+                </div>
+            `;
+
+            // Build pre-filled WhatsApp message
+            const popNote = popWhatsappToggle.checked
+                ? 'I will attach my Proof of Payment here.'
+                : (popFileInput.files && popFileInput.files[0] ? `POP attached on site: ${popFileInput.files[0].name}` : 'POP ready.');
+
+            const message = [
+                `Hello KanexPay! I have placed an order:`,
+                ``,
+                `*Ref:* ${orderRef}`,
+                `*Service:* ${currentService.name}`,
+                `*Provider:* ${providerSelectEl.value}`,
+                bundleText ? `*Bundle:* ${bundleText}` : null,
+                `*${currentService.accountSummaryLabel}:* ${fullAccount}`,
+                `*Amount:* ${formatNAD(amount)}`,
+                `*Convenience Fee:* ${formatNAD(CONVENIENCE_FEE)}`,
+                `*Total Payable:* ${formatNAD(total)}`,
+                `*Payment Method:* ${currentPaymentMethod}${currentPaymentMethod === 'Pay2Cell' ? ` (${PAY2CELL_NUMBER})` : ''}`,
+                `*Deliver To:* ${contact}`,
+                ``,
+                popNote
+            ].filter(line => line !== null).join('\n');
+
+            modalWhatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            modalEl.classList.remove('hidden');
+        });
+
+        // Close Modal & Reset Reference for Next Order
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            modalEl.classList.add('hidden');
+        });
+
+        document.getElementById('modal-new-order-btn').addEventListener('click', () => {
+            modalEl.classList.add('hidden');
+            orderRef = generateOrderRef();
+            accountInputEl.value = '';
+            updatePaymentInstructions();
+            updateSummary();
+        });
+
+        // Close modal when clicking backdrop
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) {
+                modalEl.classList.add('hidden');
+            }
+        });
+
+        // Initialize App
+        renderCatalog();
+        updateFormForService();
+        updatePaymentInstructions();
+        updateSummary();
+    </script>
+</body>
+</html>
